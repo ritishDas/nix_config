@@ -13,7 +13,6 @@ in with pkgs; [
   jq
   trash-cli
   fzf
-  github-copilot-cli
   wezterm
   glow
   vim
@@ -35,6 +34,7 @@ in with pkgs; [
   cmake 
   direnv
   nix-direnv
+  # github-copilot-cli
   # gemini-cli
 # python314
 # ccls

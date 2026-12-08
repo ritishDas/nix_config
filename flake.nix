@@ -3,18 +3,21 @@
 
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
-# llama-cpp.url = "github:ggml-org/llama.cpp";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
-    # nvim-mcp.url = "github:linw1995/nvim-mcp";
-    hyprland.url = "github:hyprwm/hyprland";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    hyprland = {
+      url = "github:hyprwm/Hyprland";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     hyprspace = {
       url = "github:KZDKM/Hyprspace";
-
       inputs.hyprland.follows = "hyprland";
     };
+
     astm.url = "github:ritishDas/astm";
     rose-pine-hyprcursor = {
       url = "github:ndom91/rose-pine-hyprcursor";

@@ -2,6 +2,7 @@
   # dconf-editor
   # kdePackages.okular 
   evince
+  nwg-look
   glib
   gsettings-desktop-schemas
   cliphist

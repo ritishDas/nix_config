@@ -8,7 +8,7 @@ in
 {
   home.username = "ritish";
   home.homeDirectory = "/home/ritish";
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   home.sessionVariables = {
     EDITOR = "nvim";
@@ -183,6 +183,11 @@ in
 
     let mapleader = " "
 
+    set clipboard=unnamedplus
+
+    set ttimeout
+    set ttimeoutlen=50
+
     nnoremap <leader>s :w<CR>
     nnoremap <leader>e :bd!<CR>
     nnoremap <leader>h :bprevious<CR>
@@ -192,6 +197,10 @@ in
     nnoremap <C-a> ggVG
     nnoremap <C-j> <C-d>zz
     nnoremap <C-k> <C-u>zz
+
+    vnoremap <C-c> :w !wl-copy<CR><CR>
+    vnoremap <leader>y :w !wl-copy<CR><CR>
+    nnoremap <leader>p :r !wl-paste -n<CR>
 
     command! -nargs=0 R vsplit ~/.rough.md
 
@@ -215,6 +224,11 @@ in
         nnoremap <silent> <C-t> :call <SID>ToggleTerminal()<CR>
         tnoremap <silent> <C-t> <C-W>:call <SID>ToggleTerminal()<CR>
         tnoremap <Esc> <C-W>N
+
+        let &t_SI = "\e[6 q"  " Steady vertical bar in Insert mode
+        let &t_SR = "\e[4 q"  " Steady underline in Replace mode
+        let &t_EI = "\e[2 q"  " Steady block in Normal mode
+
         '';
 
   home.file.".bashrc".text = ''
