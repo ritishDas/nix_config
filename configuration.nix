@@ -18,17 +18,22 @@
   security.sudo = {
     enable = true;
   };
+  security.rtkit.enable = true;
 
-security.polkit.enable = true;
+  security.polkit.enable = true;
 
   programs.hyprland = {
+  # plugins=[pkgs.hyprlandPlugins.hyprspace];
     enable = true;
     xwayland.enable = true;
     withUWSM = true;
   };
 
+  programs.hyprlock.enable = true;
+
+# add zlib libpulseaudio stdenv.cc.cc, openssl, glib, icu, alsa-lib, libGl, xorg.libX11
   programs.nix-ld = {
-    enable = true;
+    enable = true; 
   };
 
   documentation = {

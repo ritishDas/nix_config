@@ -23,17 +23,13 @@ in with pkgs; [
   bash-language-server
   yaml-language-server
   tailwindcss-language-server
-  clang-tools
   fd
   git
   git-filter-repo
   gh
-  gcc
-  bear
-  gnumake
-  cmake 
   direnv
   nix-direnv
+  # cmake 
   # github-copilot-cli
   # gemini-cli
 # python314

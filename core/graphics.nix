@@ -8,7 +8,7 @@ graphics = {
   enable32Bit = true;
 
   extraPackages = with pkgs; [
-    intel-ocl
+    # intel-ocl
     # intel-compute-runtime 
     intel-compute-runtime-legacy1
     intel-media-driver  

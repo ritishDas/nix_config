@@ -4,6 +4,7 @@
   networkmanager={
     enable = true;
     wifi.backend = "wpa_supplicant";
+    wifi.macAddress = "random";
   };
   resolvconf.enable = false;
   nameservers =[
@@ -13,10 +14,11 @@
 
   firewall = {
     enable = true;
-    trustedInterfaces=["wlp3s0" "wlan0"];
+    # trustedInterfaces=["wlp3s0" "wlan0"];
     # allowedTCPPorts = [ 5000 6000 ];
   };
   nat.enable=true;
+  
 
 
 #   wg-quick.interfaces.wg0 = {

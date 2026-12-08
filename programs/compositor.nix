@@ -1,17 +1,12 @@
 {pkgs,inputs}: with pkgs; [
-  # dconf-editor
-  # kdePackages.okular 
   evince
   nwg-look
   glib
-  gsettings-desktop-schemas
+  # gsettings-desktop-schemas
   cliphist
   eww
-  espeak-ng
-  speechd
   google-chrome
   blueman
-  apacheKafka
   qalculate-gtk
   tree-sitter
   intel-gpu-tools
@@ -20,14 +15,14 @@
   hyprpolkitagent
   papirus-icon-theme
   xdg-utils
-  xdg-terminal-exec
+  # xdg-terminal-exec
   waybar
   killall
   dunst
   tofi
   wl-clipboard
   awww
-  hyprlock
+  # hyprlock
   wlogout
   grimblast
   hypridle
@@ -40,7 +35,7 @@
   ]++[
     inputs.rose-pine-hyprcursor.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.astm.packages.${stdenv.hostPlatform.system}.default
-    inputs.hyprspace.packages.${stdenv.hostPlatform.system}.default
+    # inputs.hyprspace.packages.${stdenv.hostPlatform.system}.default
     # inputs.nvim-mcp.packages.${stdenv.hostPlatform.system}.default
 # inputs.hyprexpo-fork.packages.${pkgs.stdenv.hostPlatform.system}.hyprexpo
 # inputs.llama-cpp.packages.${system}.vulkan
@@ -53,5 +48,10 @@
 # appflowy
 # ppsspp
   # codex
+  # dconf-editor
+  # kdePackages.okular 
+  # apacheKafka
+  # espeak-ng
+  # speechd
   ]
 

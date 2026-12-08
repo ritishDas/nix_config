@@ -9,20 +9,21 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprland = {
-      url = "github:hyprwm/Hyprland";
+
+    # hyprspace = {
+    #   url = "github:KZDKM/Hyprspace";
+    #   # inputs.nixpkgs.follows = "nixpkgs";
+    # };
+
+    astm = {
+      url = "github:ritishDas/astm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hyprspace = {
-      url = "github:KZDKM/Hyprspace";
-      inputs.hyprland.follows = "hyprland";
-    };
 
-    astm.url = "github:ritishDas/astm";
     rose-pine-hyprcursor = {
       url = "github:ndom91/rose-pine-hyprcursor";
       inputs.nixpkgs.follows = "nixpkgs";
-      inputs.hyprlang.follows = "hyprland/hyprlang";
+      # inputs.hyprlang.follows = "hyprland/hyprlang";
     };
 
   };
@@ -41,7 +42,7 @@
             users.users = {
               ritish = {
                 isNormalUser = true;
-                extraGroups = ["render" "video" "audio" "wheel" "networkmanager" "kvm" "libvirt" "docker" "input" "adbusers" ];
+                extraGroups = ["render" "video" "audio" "wheel" "networkmanager" "kvm"  "docker" "input"  ];
               };
             };
 

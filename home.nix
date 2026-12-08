@@ -266,11 +266,27 @@ in
               git clean -fd
   }
 
+
   hyprRefresh() { 
     cd ~/.config/hypr/; mv hypr/* . 
                                   }
 
+                                  batNotify(){
+
+                                  local BAT="/sys/class/power_supply/BAT1"
+                                  while true; do
+                                  local CAP=$(<"$BAT/capacity")
+                                  local STAT=$(<"$BAT/status")
+                                  if [[ "$STAT" != "Charging" && "$STAT" != "Full" && "$CAP" -le 25 ]]; then
+                                  dunstify -u critical -i battery-caution "⚡ Battery Low" "Battery at ''${CAP}% (''${STAT})"
+                                  fi
+                                  sleep 60
+                                  done
+                                  } 
+
                                   '';
+
+
 
 
                                   }

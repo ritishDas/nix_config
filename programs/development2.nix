@@ -1,8 +1,8 @@
 {pkgs}: with pkgs; [
-  inkscape
   gimp
   google-cloud-sdk
   nodejs
+  # inkscape
   # tcpdump
   # antigravity-cli
   # codex
