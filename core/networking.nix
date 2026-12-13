@@ -15,7 +15,7 @@
   firewall = {
     enable = true;
     # trustedInterfaces=["wlp3s0" "wlan0"];
-    # allowedTCPPorts = [ 5000 6000 ];
+    allowedTCPPorts = [ 5555 ];
   };
   nat.enable=true;
   

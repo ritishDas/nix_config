@@ -22,13 +22,17 @@ in with pkgs; [
   nixd
   bash-language-server
   yaml-language-server
-  tailwindcss-language-server
+  jdt-language-server
+  tsx
   fd
   git
   git-filter-repo
   gh
   direnv
   nix-direnv
+  vscode-extensions.vscjava.vscode-java-debug
+  vscode-js-debug
+  # tailwindcss-language-server
   # cmake 
   # github-copilot-cli
   # gemini-cli

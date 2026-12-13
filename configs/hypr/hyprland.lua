@@ -101,14 +101,6 @@ hl.config({
     vrr                      = 0,
   },
 
-  -- plugin = {
-  --   overview = {
-  --     gapsIn           = 5,
-  --     gapsOut          = 20,
-  --     borderSize       = 2,
-  --     showNewWorkspace = true,
-  --   },
-  -- },
 })
 
 -- Curves & Animations
@@ -196,10 +188,14 @@ hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
 
 -- Resize Windows (bindle -> locked + repeating)
-hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -200, y = 0 }), { locked = true, repeating = true })
-hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = 200, y = 0 }), { locked = true, repeating = true })
-hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -200 }), { locked = true, repeating = true })
-hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = 200 }), { locked = true, repeating = true })
+hl.bind(mainMod .. " + CTRL + H", hl.dsp.window.resize({ x = -200, y = 0, relative = true }),
+  { locked = true, repeating = true })
+hl.bind(mainMod .. " + CTRL + L", hl.dsp.window.resize({ x = 200, y = 0, relative = true }),
+  { locked = true, repeating = true })
+hl.bind(mainMod .. " + CTRL + K", hl.dsp.window.resize({ x = 0, y = -200, relative = true }),
+  { locked = true, repeating = true })
+hl.bind(mainMod .. " + CTRL + J", hl.dsp.window.resize({ x = 0, y = 200, relative = true }),
+  { locked = true, repeating = true })
 
 -- Utilities (Clipboard, Colorpicker, Screenshots, Recording, Stopwatch)
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("hyprpicker -a"))

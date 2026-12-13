@@ -2,6 +2,7 @@
   gimp
   google-cloud-sdk
   nodejs
+  gdb
   # inkscape
   # tcpdump
   # antigravity-cli

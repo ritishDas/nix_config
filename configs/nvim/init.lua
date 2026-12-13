@@ -10,7 +10,6 @@ vim.filetype.add({
 })
 vim.opt.undofile = true
 vim.opt.undodir = vim.fn.stdpath("state") .. "/undo"
--- Highlights
 
 vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 vim.keymap.set('n', 'k', "(v:count > 1 ? \"m'\" . v:count : '') . 'k'", { expr = true, silent = true })
@@ -61,16 +60,20 @@ end, {})
 
 vim.opt.clipboard = "unnamedplus"
 
--- Keymaps helper
-local function map(mode, lhs, rhs, desc)
-  vim.keymap.set(mode, lhs, rhs, { silent = true, desc = desc })
+local function map(mode, lhs, rhs, opts)
+  if type(opts) == "string" then
+    opts = { desc = opts }
+  else
+    opts = opts or {}
+  end
+
+  opts.silent = true
+  vim.keymap.set(mode, lhs, rhs, opts)
 end
--- Keymaps
+
 map("t", "<Esc>", "<C-\\><C-n>")
 map("n", "<leader>u", "<C-^>")
 map("n", "<leader>vh", "<cmd>vsplit #<cr>")
-
-
 
 map("x", "p", '"_dP')
 map("n", "<leader>x", ":qa<CR>")
@@ -85,8 +88,6 @@ map("n", "<C-k>", "<C-u>zz")
 map("v", "<C-j>", "<C-d>zz")
 map("v", "<C-k>", "<C-u>zz")
 map("n", "<C-a>", "ggVG")
-
-
 
 
 vim.api.nvim_create_autocmd("LspAttach", {
@@ -127,29 +128,29 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "java",
-  callback = function()
-    local jdtls = require("jdtls")
-
-
-
-    local project_name = vim.fn.fnamemodify(root_dir, ":p:h:t")
-    local workspace_dir =
-        vim.fn.stdpath("data") .. "/jdtls-workspaces/" .. project_name
-
-    jdtls.start_or_attach({
-      cmd = {
-        "jdtls",
-        "-data",
-        workspace_dir,
-        "--jvm-arg=-javaagent:" .. vim.fn.expand("~/.m2/repository/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar"),
-      },
-
-      root_dir = root_dir,
-    })
-  end,
-})
+-- vim.api.nvim_create_autocmd("FileType", {
+--   pattern = "java",
+--   callback = function()
+--     local jdtls = require("jdtls")
+--
+--
+--
+--     local project_name = vim.fn.fnamemodify(root_dir, ":p:h:t")
+--     local workspace_dir =
+--         vim.fn.stdpath("data") .. "/jdtls-workspaces/" .. project_name
+--
+--     jdtls.start_or_attach({
+--       cmd = {
+--         "jdtls",
+--         "-data",
+--         workspace_dir,
+--         "--jvm-arg=-javaagent:" .. vim.fn.expand("~/.m2/repository/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar"),
+--       },
+--
+--       root_dir = root_dir,
+--     })
+--   end,
+-- })
 
 
 require("config.lazy");
@@ -179,6 +180,30 @@ if ok then
   vim.keymap.set('v', 'ts', require('telescope.builtin').grep_string, { desc = 'Grep selection' })
 end
 
+
+map("n", "<F5>", function() require("dap").continue() end, { desc = "DAP Continue" })
+map("n", "<F10>", function() require("dap").step_over() end, { desc = "DAP Step Over" })
+map("n", "<F11>", function() require("dap").step_into() end, { desc = "DAP Step Into" })
+map("n", "<F12>", function() require("dap").step_out() end, { desc = "DAP Step Out" })
+
+map("n", "<leader>db", function() require("dap").toggle_breakpoint() end, { desc = "Toggle Breakpoint" })
+map("n", "<leader>dB", function()
+  require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: "))
+end, { desc = "Conditional Breakpoint" })
+
+-- DAP UI
+map("n", "<leader>du", function() require("dapui").toggle() end, { desc = "DAP UI Toggle" })
+map("n", "<leader>de", function() require("dapui").eval() end, { desc = "DAP Evaluate" })
+
+-- REPL
+map("n", "<leader>dr", function() require("dap").repl.open() end, { desc = "DAP REPL" })
+
+-- Run last debug session
+map("n", "<leader>dl", function() require("dap").run_last() end, { desc = "DAP Run Last" })
+
+
+
+
 -- Bufferline (safe)
 -- local ok_buf, bufferline = pcall(require, "bufferline")
 -- if ok_buf then
@@ -194,25 +219,3 @@ end
 --   end,
 -- })
 -- DAP core actions
---map("n", "<F5>", function() require("dap").continue() end, { desc = "DAP Continue" })
---map("n", "<F10>", function() require("dap").step_over() end, { desc = "DAP Step Over" })
---map("n", "<F11>", function() require("dap").step_into() end, { desc = "DAP Step Into" })
---map("n", "<F12>", function() require("dap").step_out() end, { desc = "DAP Step Out" })
---
----- Breakpoints
---map("n", "<leader>db", function() require("dap").toggle_breakpoint() end, { desc = "Toggle Breakpoint" })
---map("n", "<leader>dB", function()
---  require("dap").set_breakpoint(vim.fn.input("Breakpoint condition: "))
---end, { desc = "Conditional Breakpoint" })
---
----- DAP UI
---map("n", "<leader>du", function() require("dapui").toggle() end, { desc = "DAP UI Toggle" })
---map("n", "<leader>de", function() require("dapui").eval() end, { desc = "DAP Evaluate" })
---
----- REPL
---map("n", "<leader>dr", function() require("dap").repl.open() end, { desc = "DAP REPL" })
---
----- Run last debug session
---map("n", "<leader>dl", function() require("dap").run_last() end, { desc = "DAP Run Last" })
---
---#registry

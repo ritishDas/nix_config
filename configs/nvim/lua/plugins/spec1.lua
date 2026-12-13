@@ -6,10 +6,38 @@ return {
     "olimorris/codecompanion.nvim",
     version = "^19.0.0",
     opts = {},
+
     dependencies = {
       "nvim-lua/plenary.nvim",
       "nvim-treesitter/nvim-treesitter",
     },
+    config = function()
+      require("codecompanion").setup({
+        adapters = {
+          acp = {
+            agy = function()
+              return require("codecompanion.adapters").extend("gemini_cli", {
+                name = "agy",
+                formatted_name = "Antigravity CLI",
+                commands = {
+                  default = { "agy", "acp" },
+                  yolo = { "agy", "acp", "--dangerously-skip-permissions" },
+                },
+                defaults = {
+                  auth_method = "oauth-personal", -- or "gemini-api-key"
+                },
+              })
+            end,
+          },
+        },
+        interactions = {
+          chat = {
+            adapter = "agy",
+          },
+        },
+      })
+    end
+
   },
   {
     'rmagatti/auto-session',
@@ -31,9 +59,9 @@ return {
     config = function()
       require('nvim-ts-autotag').setup({
         opts = {
-          enable_close = true,           -- Auto close tags
-          enable_rename = true,          -- Auto rename pairs directly!
-          enable_close_on_slash = false, -- Auto close on trailing </
+          enable_close = true,
+          enable_rename = true,
+          enable_close_on_slash = false,
         },
       })
     end
@@ -103,7 +131,6 @@ return {
       local cmp_nvim_lsp = require("cmp_nvim_lsp")
       local capabilities = cmp_nvim_lsp.default_capabilities()
 
-      -- Custom Kotlin LSP configuration
       vim.lsp.config("kotlin_lsp", {
         cmd = { "kotlin-lsp", "--stdio" },
 
@@ -142,9 +169,6 @@ return {
         dartls = {},
         kotlin_language_server = {},
 
-        -- Official JetBrains Kotlin LSP
-        -- kotlin_lsp = {},
-        --        prismals = {},
 
         tailwindcss = {
           settings = {
@@ -163,27 +187,7 @@ return {
         vim.lsp.enable(name)
       end
     end,
-  }, {
-  "mfussenegger/nvim-jdtls",
-  dependencies = {
-    "neovim/nvim-lspconfig",
-    "williamboman/mason.nvim",
   },
-},
-  -- {
-  --   'akinsho/flutter-tools.nvim',
-  --   lazy = false,
-  --   dependencies = {
-  --     'nvim-lua/plenary.nvim',
-  --     'stevearc/dressing.nvim', -- optional for better UI
-  --   },
-  --   config = function()
-  --     require("flutter-tools").setup({
-  --       -- hot_reload_on_save is true by default
-  --       flutter_path = "/nix/store/62x0dy2s34a92gs1n76lvl43fg9cp5zf-flutter-wrapped-3.38.5-sdk-links/bin/flutter",
-  --     })
-  --   end,
-  -- },
   {
     "nvim-lualine/lualine.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
@@ -315,6 +319,22 @@ return {
         },
       })
 
+      -- Automatically remove terminal buffers from Harpoon when they exit
+      vim.api.nvim_create_autocmd("TermClose", {
+        group = vim.api.nvim_create_augroup("HarpoonTermCleanup", { clear = true }),
+        callback = function(args)
+          local buf_name = vim.api.nvim_buf_get_name(args.buf)
+          local list = harpoon:list()
+
+          for _, item in ipairs(list.items) do
+            if item and item.value == buf_name then
+              list:remove(item)
+              break
+            end
+          end
+        end,
+      })
+
       -- List management
       vim.keymap.set("n", "<leader>ha", function() harpoon:list():add() end, { desc = "Harpoon add file" })
       vim.keymap.set("n", "<leader>hr", function() harpoon:list():remove() end, { desc = "Harpoon remove file" })
@@ -327,12 +347,11 @@ return {
       vim.keymap.set("n", "<leader>2", function() harpoon:list():select(2) end)
       vim.keymap.set("n", "<leader>3", function() harpoon:list():select(3) end)
       vim.keymap.set("n", "<leader>4", function() harpoon:list():select(4) end)
-
-      -- Instant slot overwrites (replace slot 1-4 without opening menu)
-      vim.keymap.set("n", "<leader><C-1>", function() harpoon:list():replace_at(1) end, { desc = "Replace slot 1" })
-      vim.keymap.set("n", "<leader><C-2>", function() harpoon:list():replace_at(2) end, { desc = "Replace slot 2" })
-      vim.keymap.set("n", "<leader><C-3>", function() harpoon:list():replace_at(3) end, { desc = "Replace slot 3" })
-      vim.keymap.set("n", "<leader><C-4>", function() harpoon:list():replace_at(4) end, { desc = "Replace slot 4" })
+      vim.keymap.set("n", "<leader>5", function() harpoon:list():select(5) end)
+      vim.keymap.set("n", "<leader>6", function() harpoon:list():select(6) end)
+      vim.keymap.set("n", "<leader>7", function() harpoon:list():select(7) end)
+      vim.keymap.set("n", "<leader>8", function() harpoon:list():select(8) end)
+      vim.keymap.set("n", "<leader>9", function() harpoon:list():select(9) end)
     end,
   },
   {
@@ -389,7 +408,6 @@ return {
   },
   {
     "roobert/tailwindcss-colorizer-cmp.nvim",
-    -- optionally, override the default options:
     config = function()
       require("tailwindcss-colorizer-cmp").setup({
         color_square_width = 2,
@@ -413,7 +431,6 @@ return {
         filesystem = {
           follow_current_file = { enabled = true, leave_dirs_open = true },
           use_libuv_file_watcher = true,
-          -- Bind the 'd' key to our new trash command
           window = {
             mappings = {
               ["d"] = "trash",
@@ -427,7 +444,6 @@ return {
               local inputs = require("neo-tree.ui.inputs")
               inputs.confirm("Trash " .. node.name .. "?", function(confirmed)
                 if confirmed then
-                  -- This uses the external 'trash' command
                   vim.fn.system({ "trash", node.path })
                   require("neo-tree.sources.manager").refresh(state.name)
                 end
@@ -475,10 +491,9 @@ return {
         persist_size = true,
         close_on_exit = true,
 
-        -- Callback executed when the terminal opens
         on_open = function(term)
-          vim.opt_local.number = true         -- Enables absolute line numbers
-          vim.opt_local.relativenumber = true -- Enables relative line numbers (optional)
+          vim.opt_local.number = true
+          vim.opt_local.relativenumber = true
         end,
       })
     end,
@@ -500,60 +515,155 @@ return {
     end
   },
 
+  {
+    "mfussenegger/nvim-dap",
+    dependencies = {
+      "rcarriga/nvim-dap-ui",
+      "theHamsta/nvim-dap-virtual-text",
+      "nvim-neotest/nvim-nio"
+    },
+    config = function()
+      local dap = require("dap")
+      local dapui = require("dapui")
+
+      dap.adapters.cppdbg = {
+        type = 'executable',
+        command = '/run/current-system/sw/bin/gdb',
+        args = { "--interpreter=dap", "--eval-command", "set print pretty on" },
+        name = "gdb"
+      }
+
+      dap.configurations.cpp = {
+        {
+          name = "Launch file",
+          type = "cppdbg",
+          request = "launch",
+          program = function()
+            return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
+          end,
+          cwd = '${workspaceFolder}',
+          stopOnEntry = false,
+          args = {},
+        },
+      }
+
+      dap.configurations.c = dap.configurations.cpp
+
+
+      dap.adapters["pwa-node"] = {
+        type = "server",
+        host = "127.0.0.1",
+        port = "${port}",
+        executable = {
+          command = vim.fn.exepath("js-debug"), -- or your exact /nix/store/.../bin/js-debug path
+          args = { "${port}", "127.0.0.1" },
+        },
+      }
+
+      dap.configurations.typescript = {
+        {
+          type = "pwa-node",
+          request = "launch",
+          name = "Launch TS file (tsx)",
+          program = "${file}",
+          cwd = "${workspaceFolder}",
+          sourceMaps = true,
+          runtimeExecutable = "tsx",
+          console = "integratedTerminal",
+        },
+        {
+          type = "pwa-node",
+          request = "attach",
+          name = "Attach to Process",
+          processId = require("dap.utils").pick_process,
+          cwd = "${workspaceFolder}",
+        },
+      }
+
+      dap.configurations.javascript = {
+        {
+          type = "pwa-node",
+          request = "launch",
+          name = "Launch JS file (node)",
+          program = "${file}",
+          cwd = "${workspaceFolder}",
+          console = "integratedTerminal",
+        },
+        dap.configurations.typescript[2], -- Reuses the Attach config
+      }
+
+      dap.configurations.typescriptreact = dap.configurations.typescript
+
+      dapui.setup()
+      require("nvim-dap-virtual-text").setup()
+
+      dap.listeners.before.attach.dapui_config = function()
+        dapui.open()
+      end
+      dap.listeners.before.launch.dapui_config = function()
+        dapui.open()
+      end
+      dap.listeners.before.event_terminated.dapui_config = function()
+        dapui.close()
+      end
+      dap.listeners.before.event_exited.dapui_config = function()
+        dapui.close()
+      end
+    end,
+  },
+
+  {
+    "mfussenegger/nvim-jdtls",
+    ft = "java",
+    dependencies = { "mfussenegger/nvim-dap" },
+    config = function()
+      -- Locate the Nix store path for java-debug-adapter once
+      local java_debug_path = vim.fn.glob(
+        "/nix/store/k5xjn215al4pvys5rjfzhhv204sdmbjl-vscode-extension-vscjava-vscode-java-debug-0.59.0/share/vscode/extensions/vscjava.vscode-java-debug/server/com.microsoft.java.debug.plugin-*.jar"
+      )
+
+      local bundles = {}
+      if java_debug_path ~= "" then
+        table.insert(bundles, java_debug_path)
+      else
+        vim.notify("java-debug-adapter jar not found!", vim.log.levels.WARN)
+      end
+
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "java",
+        callback = function()
+          local jdtls = require("jdtls")
+          local root_dir = vim.fs.dirname(
+            vim.fs.find({ "gradlew", ".git", "mvnw", "pom.xml" }, { upward = true })[1]
+          )
+          local project_name = vim.fn.fnamemodify(root_dir or vim.fn.getcwd(), ":p:h:t")
+          local workspace_dir = vim.fn.stdpath("data") .. "/jdtls-workspaces/" .. project_name
+
+          jdtls.start_or_attach({
+            cmd = {
+              "/run/current-system/sw/bin/jdtls",
+              "-data",
+              workspace_dir,
+              "--jvm-arg=-javaagent:"
+              .. vim.fn.expand("~/.m2/repository/org/projectlombok/lombok/1.18.46/lombok-1.18.46.jar"),
+            },
+            root_dir = root_dir,
+            init_options = {
+              bundles = bundles,
+            },
+            on_attach = function(client, bufnr)
+              jdtls.setup_dap({ hotcodereplace = "auto" })
+              -- Optional: auto-discover main classes immediately after attach
+              require("jdtls.dap").setup_dap_main_class_configs()
+            end,
+          })
+        end,
+      })
+    end,
+  },
+
 }
--- {
---   "mfussenegger/nvim-dap",
---   dependencies = {
---     "rcarriga/nvim-dap-ui",
---     "theHamsta/nvim-dap-virtual-text",
---     "nvim-neotest/nvim-nio"
---   },
---   config = function()
---     local dap = require("dap")
---     local dapui = require("dapui")
---
---     dap.adapters.cppdbg = {
---       type = 'executable',
---       command = '/run/current-system/sw/bin/gdb',
---       name = "gdb"
---     }
---
---     dap.configurations.cpp = {
---       {
---         name = "Launch file",
---         type = "cppdbg",
---         request = "launch",
---         program = function()
---           return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
---         end,
---         cwd = '${workspaceFolder}',
---         stopOnEntry = false,
---         args = {}, -- command-line args
---       },
---     }
---
---     -- For C files too
---     dap.configurations.c = dap.configurations.cpp
---
---     -- Setup UI and virtual text
---     dapui.setup()
---     require("nvim-dap-virtual-text").setup()
---
---     -- Auto-open & auto-close dap-ui
---     dap.listeners.before.attach.dapui_config = function()
---       dapui.open()
---     end
---     dap.listeners.before.launch.dapui_config = function()
---       dapui.open()
---     end
---     dap.listeners.before.event_terminated.dapui_config = function()
---       dapui.close()
---     end
---     dap.listeners.before.event_exited.dapui_config = function()
---       dapui.close()
---     end
---   end,
--- },
+
 -- nvim-cmp
 
 -- {
@@ -627,4 +737,18 @@ return {
 --       end,
 --     })
 --   end
+-- },
+-- {
+--   'akinsho/flutter-tools.nvim',
+--   lazy = false,
+--   dependencies = {
+--     'nvim-lua/plenary.nvim',
+--     'stevearc/dressing.nvim', -- optional for better UI
+--   },
+--   config = function()
+--     require("flutter-tools").setup({
+--       -- hot_reload_on_save is true by default
+--       flutter_path = "/nix/store/62x0dy2s34a92gs1n76lvl43fg9cp5zf-flutter-wrapped-3.38.5-sdk-links/bin/flutter",
+--     })
+--   end,
 -- },
