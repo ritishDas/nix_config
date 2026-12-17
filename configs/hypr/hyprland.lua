@@ -164,7 +164,14 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("emote"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SHIFT + Q",
   hl.dsp.exec_cmd(
-    [[bash -c 'ws=$(hyprctl activeworkspace -j | jq ".id"); hyprctl clients -j | jq -r ".[] | select(.workspace.id == $ws) | .address" | xargs -I {} hyprctl dispatch closewindow address:{}']]))
+    [[bash -c 'ws=$(hyprctl activeworkspace -j | jq -r ".id")
+hyprctl clients -j |
+  jq -r --argjson ws "$ws" \
+    ".[] | select(.workspace.id == $ws) | .address" |
+  while IFS= read -r addr; do
+    hyprctl dispatch "hl.dsp.window.close({ window = \"address:$addr\" })"
+  done']]))
+
 hl.bind(mainMod .. " + M", hl.dsp.exit())
 hl.bind(mainMod .. " + ESCAPE", hl.dsp.exec_cmd("wlogout"))
 hl.bind("CTRL + ESCAPE", hl.dsp.exec_cmd("killall -r waybar || waybar"))

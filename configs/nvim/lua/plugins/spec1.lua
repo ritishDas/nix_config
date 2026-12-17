@@ -528,7 +528,7 @@ return {
 
       dap.adapters.cppdbg = {
         type = 'executable',
-        command = '/run/current-system/sw/bin/gdb',
+        command = '/etc/profiles/per-user/ritish/bin/gdb',
         args = { "--interpreter=dap", "--eval-command", "set print pretty on" },
         name = "gdb"
       }
@@ -641,7 +641,7 @@ return {
 
           jdtls.start_or_attach({
             cmd = {
-              "/run/current-system/sw/bin/jdtls",
+              "/etc/profiles/per-user/ritish/bin/jdtls",
               "-data",
               workspace_dir,
               "--jvm-arg=-javaagent:"

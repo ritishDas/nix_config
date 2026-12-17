@@ -15,21 +15,18 @@ in with pkgs; [
   fzf
   wezterm
   glow
-  vim
   pkg-config
   ripgrep
   lua-language-server
   nixd
+  nixfmt
   bash-language-server
   yaml-language-server
   jdt-language-server
   tsx
   fd
-  git
   git-filter-repo
   gh
-  direnv
-  nix-direnv
   vscode-extensions.vscjava.vscode-java-debug
   vscode-js-debug
   # tailwindcss-language-server

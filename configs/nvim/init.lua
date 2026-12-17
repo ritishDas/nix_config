@@ -157,8 +157,11 @@ require("config.lazy");
 vim.cmd("colorscheme quiet");
 
 map("n", "<leader>s", function()
-  require("conform").format({ lsp_fallback = true })
   vim.cmd("wall")
+end)
+
+map("n", "<C-f>", function()
+  require("conform").format({ lsp_fallback = true })
 end)
 
 map("n", "<leader>fr", "<cmd>FlutterRestart<CR>", "Flutter Restart")

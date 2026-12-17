@@ -6,6 +6,7 @@
   # wordnet
   # dictdDBs.wordnet
   obs-studio
+  lm_sensors
     swayimg
     fastfetch
     zip
@@ -18,7 +19,7 @@
     mpv
     mpvpaper
     ffmpegthumbnailer
-    gdk-pixbuf
+    # gdk-pixbuf
     emote
     libreoffice
     librsvg

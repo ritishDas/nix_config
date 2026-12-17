@@ -6,7 +6,6 @@
   cliphist
   eww
   google-chrome
-  blueman
   qalculate-gtk
   tree-sitter
   intel-gpu-tools
@@ -29,7 +28,6 @@
   pamixer
   pwvucontrol
   brightnessctl
-  tuigreet
   pulseaudio-ctl
   wf-recorder
   ]++[
